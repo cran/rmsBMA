@@ -1,4 +1,4 @@
-440f33206da0f247c6b4708fbd5be19a *DESCRIPTION
+eb75173cc54de77c0296482299f1878c *DESCRIPTION
 7cdffe44a88e0a5c93e1d8847d27c84c *LICENSE
 34b3077ac6a4dcef2ce1d0a4e4175e7c *NAMESPACE
 f8ffe40eebdf2512f5388d46f4fbe332 *R/Trade_data.R
@@ -13,9 +13,9 @@ ab506af9ad252e897964b5f8e63e4d8d *R/data_preparation.R
 0cb990c8adac5001d6698380707db039 *R/fast_ols.R
 c93dfe1b2b6f38e38fe60e25bcdf3509 *R/fast_ols_HC.R
 426ac6dda6565e70e39130419383024a *R/fast_ols_const.R
-42bd80997a1509e1ac4f0907e166e049 *R/g_regression.R
-52d7b014105fa4db1638cd9c2d7ed79f *R/g_regression_fast.R
-227f45a0139a585bb3d64d80e4786aea *R/g_regression_fast_HC.R
+c3dd85ade13b52f37ed46299ff6c1b7a *R/g_regression.R
+538fc25c2f0d9f80ee12a879ab4dd201 *R/g_regression_fast.R
+a58d810a6088541fb14c46616cf34eec *R/g_regression_fast_HC.R
 67db4a959f623f88a78e145b61899c5e *R/g_regression_fast_const.R
 6b4ea5ab8b3657476daa9c469a45189b *R/group_dilution.R
 f4d05dae01dac29fb5c8e5a7247a5236 *R/jointness.R
@@ -39,7 +39,7 @@ ad99c1f2b68ae8e94feeaf416a67f327 *data/migration_panel.rda
 71bfb976cf4e18c80c72ed0317fc4967 *inst/WORDLIST
 3299081922436aa31bcbfe20d7da1a8b *inst/doc/rmsBMA.R
 1d7840f862118a530700ea0ee77649d4 *inst/doc/rmsBMA.Rmd
-e656016b0fe35dff8c4a270cdd9f6ef6 *inst/doc/rmsBMA.html
+3e38c89fadcda059bca30d02b9b675df *inst/doc/rmsBMA.html
 a18493f6c6e4f4e27eb62fccfaeed55c *man/Trade_data.Rd
 9c8c9520e977efbea5d7bc8d21811263 *man/Trade_data_small.Rd
 9d77107e8b1e45c21522dc02b8fc3dba *man/best_models.Rd
