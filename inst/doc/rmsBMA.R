@@ -50,8 +50,54 @@ data[1:10,1:6]
 # modelSpace <- model_space(Trade_data_small, M = 7, g = "UIP")
 
 ## -----------------------------------------------------------------------------
+modelSpace
+
+## -----------------------------------------------------------------------------
+summary(modelSpace)
+
+## -----------------------------------------------------------------------------
+set.seed(1)
+mc3Space <- model_space(Trade_data, mc3 = TRUE, draws = 50000, burn = 25000, g = "UIP")
+
+## -----------------------------------------------------------------------------
+mc3_results <- bma(mc3Space, EMS = 5, round = 4)
+mc3_results[[1]]
+
+## -----------------------------------------------------------------------------
+is.null(mc3_results[[3]])
+
+## -----------------------------------------------------------------------------
+mc3Space
+
+## -----------------------------------------------------------------------------
+exact_red   <- model_space(Trade_data_small, M = 5, g = "UIP")
+exact_bma   <- bma(exact_red, EMS = 5, round = 6)
+
+set.seed(4)
+sampled_red <- model_space(Trade_data_small, M = 5, mc3 = TRUE,
+                           draws = 50000, burn = 25000, g = "UIP")
+sampled_bma <- bma(sampled_red, EMS = 5, round = 6)
+
+round(cbind(Enumerated = exact_bma[[1]][, "PIP"],
+            MC3        = sampled_bma[[1]][, "PIP"]), 4)
+
+## ----include=FALSE------------------------------------------------------------
+boundary_mass <- function(w, tab) sum(w[rowSums(tab[, 1:10, drop = FALSE]) == 5])
+bm_exact <- boundary_mass(exact_bma[[10]][, 11], exact_bma[[10]])
+bm_mc3   <- boundary_mass(sampled_red[[6]]$visits / sum(sampled_red[[6]]$visits),
+                          sampled_bma[[10]])
+nbd_size <- ifelse(rowSums(exact_bma[[10]][, 1:10]) < 5, 10, 5)
+bm_uncor <- bm_exact * 5 / sum(exact_bma[[10]][, 11] * nbd_size)
+
+## -----------------------------------------------------------------------------
 
 bma_results <- bma(modelSpace, round = 3)
+
+## -----------------------------------------------------------------------------
+summary(bma_results)
+
+## -----------------------------------------------------------------------------
+coef(bma_results)
 
 ## -----------------------------------------------------------------------------
 
@@ -75,11 +121,14 @@ for_models <- model_pmp(bma_results)
 
 ## -----------------------------------------------------------------------------
 
-for_models <- model_pmp(bma_results, top = 10)
+for_models <- model_pmp(bma_results, top = 10, type = "histogram")
 
 ## -----------------------------------------------------------------------------
 
 size_graphs <- model_sizes(bma_results)
+
+## -----------------------------------------------------------------------------
+size_bars <- model_sizes(bma_results, type = "histogram")
 
 ## -----------------------------------------------------------------------------
 
@@ -228,7 +277,7 @@ group_vec <- c(1,0,1,0,0,0,2,2,3,3)
 
 ## -----------------------------------------------------------------------------
 
-cbind(modelSpace[[1]],group_vec)
+cbind(modelSpace$x_names, group_vec)
 
 ## -----------------------------------------------------------------------------
 
