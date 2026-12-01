@@ -7,6 +7,9 @@ knitr::opts_chunk$set(
   fig.height = 4.0
 )
 
+## ----workflow, echo=FALSE, out.width="100%", fig.cap="Workflow of the rmsBMA package. Dashed arrows mark internal steps that are not called directly by the user."----
+knitr::include_graphics("fig_workflow.png")
+
 ## ----eval=FALSE---------------------------------------------------------------
 # install.packages("rmsBMA")
 
